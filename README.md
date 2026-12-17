@@ -11,4 +11,7 @@ This repository contains the data pipeline, models (Random Forest, XGBoost, LSTM
 
 ## Repository Structure
 - `/docs` — Project webpage (GitHub Pages) and department portal metadata (`index.json`)
-- *(Code, notebooks, and data folders will be listed here as they are uploaded.)*
+- `/code` — data pipeline, models, explainability and analysis (see `code/README.md`)
+  - `configs/` · `data/` · `src/fdxai/` · `scripts/` · `notebooks/` · `tests/` · `dashboard/` · `results/`
+- `/publications` — review paper and journal paper
+- `/reports` — progress reports and meeting notes

@@ -1,0 +1,14 @@
+# Stations grouped by climatic zone (Dry Zone is the current focus)
+dry:
+  meteorology: [Trincomalee, Anuradhapura, Maha Illuppallama]
+  rainfall: [Elahera, Angammedilla, Parakrama Samudra, Kaudulla, Kantale]
+  streamflow: [Manampitiya, Elahera Reach]
+  tanks: [Parakrama Samudra, Giritale, Kaudulla, Kantale]
+intermediate:
+  meteorology: [Badulla, Bandarawela]
+  rainfall: [Polgolla, Victoria, Rantambe, Bowatenna, Illukkumbura]
+  streamflow: [Demodara, Thaldena, Weragantota]
+wet:
+  meteorology: [Nuwara Eliya, Katugastota]
+  rainfall: [Ambewela, Kotmale, Nawalapitiya, Peradeniya]
+  streamflow: [Caledonia, Nawalapitiya, Peradeniya]

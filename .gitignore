@@ -1,0 +1,21 @@
+# Data and large outputs (folders kept via .gitkeep)
+code/data/raw/**
+code/data/interim/**
+code/data/processed/**
+code/data/events/**
+code/data/features/**
+code/results/models/**
+!**/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.env
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

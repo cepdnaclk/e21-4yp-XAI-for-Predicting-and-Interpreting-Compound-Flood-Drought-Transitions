@@ -1,0 +1,5 @@
+# Which raw data the pipeline reads.
+# interim    = data from other platforms (data/raw/interim/), used until department data arrives
+# department = Dept. of Meteorology + Dept. of Irrigation data (data/raw/department/)
+active_source: interim
+zones: [dry]
