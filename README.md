@@ -2,7 +2,7 @@
 
 Undergraduate Research Project (FYP) — Department of Computer Engineering, University of Peradeniya (Batch E21).
 
-- **Project Page:** https://cepdnaclk.github.io/{e21-4yp-XAI-for-Predicting-and-Interpreting-Compound-Flood-Drought-Transitions}
+- **Project Page:** https://cepdnaclk.github.io/e21-4yp-XAI-for-Predicting-and-Interpreting-Compound-Flood-Drought-Transitions/
 - **Team:** E/21/124 (E.M.D.A. Ekanayake), E/21/193 (B.V.N. Jayasinghe), E/21/325 (W.B.R. Rashmika)
 - **Supervisors:** Dr. U. Jayasinghe, Dr. M.M.G.T. De Silva
 
