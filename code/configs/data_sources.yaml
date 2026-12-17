@@ -1,5 +1,60 @@
-# Which raw data the pipeline reads.
-# interim    = data from other platforms (data/raw/interim/), used until department data arrives
-# department = Dept. of Meteorology + Dept. of Irrigation data (data/raw/department/)
-active_source: interim
-zones: [dry]
+# Where the pipeline gets each variable from.
+# To swap a free source for department data, change ONE word under "active".
+# All paths are relative to the code/ folder.
+
+study_area: data/geo/mahaweli_dry_zone_boundary.geojson
+zones: [dry]               # station lists come from stations.yaml
+period: [1986-01-01, 2015-12-31]
+
+# 1) The switches: which source each variable uses right now
+active:
+  rainfall:          chirps        # later -> dept_met
+  temperature:       era5_land     # later -> dept_met
+  relative_humidity: era5_land     # later -> dept_met
+  wind_speed:        era5_land     # later -> dept_met
+  sunshine:          era5_land     # later -> dept_met
+  pan_evaporation:   gleam         # later -> dept_met
+  river_discharge:   glofas        # later -> dept_irrigation
+  river_stage:       null          # department only
+  tank_storage:      null          # department only
+  reservoir_level:   null          # Mahaweli Authority only
+  soil_moisture:     esa_cci_sm
+  enso:              oni
+  iod:               dmi
+
+# 2) The sources: what each name above means
+sources:
+  chirps:
+    folder: data/raw/interim/chirps/
+    format: netcdf
+    clip_to_study_area: true
+  era5_land:
+    folder: data/raw/interim/era5_land/
+    format: netcdf
+    clip_to_study_area: true
+  glofas:
+    folder: data/raw/interim/glofas/
+    format: netcdf
+    clip_to_study_area: true
+  gleam:
+    folder: data/raw/interim/gleam/
+    format: netcdf
+    clip_to_study_area: true
+  esa_cci_sm:
+    folder: data/raw/interim/esa_cci_sm/
+    format: netcdf
+    clip_to_study_area: true
+  oni:
+    folder: data/raw/interim/indices/
+    format: txt
+  dmi:
+    folder: data/raw/interim/indices/
+    format: txt
+  dept_met:
+    folder: data/raw/department/meteorology/
+    format: csv
+    stations: meteorology     # uses the lists in stations.yaml
+  dept_irrigation:
+    folder: data/raw/department/irrigation/
+    format: csv
+    stations: streamflow
