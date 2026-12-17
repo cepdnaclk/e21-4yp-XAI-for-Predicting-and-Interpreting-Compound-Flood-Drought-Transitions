@@ -1,29 +1,29 @@
 {
     "team": [
         {
-            "name": "Team Member Name 1",
-            "email": "email@eng.pdn.ac.lk",
-            "eNumber": "E/yy/xxx"
+            "name": "E.M.D.A. Ekanayake",
+            "email": "e21124@eng.pdn.ac.lk",
+            "eNumber": "E/21/124"
         },
         {
-            "name": "Team Member Name 2",
-            "email": "email@eng.pdn.ac.lk",
-            "eNumber": "E/yy/xxx"
+            "name": "B.V.N. Jayasinghe",
+            "email": "e21193@eng.pdn.ac.lk",
+            "eNumber": "E/21/193"
         },
         {
-            "name": "Team Member Name 3",
-            "email": "email@eng.pdn.ac.lk",
-            "eNumber": "E/yy/xxx"
+            "name": "W.B.R. Rashmika",
+            "email": "e21325@eng.pdn.ac.lk",
+            "eNumber": "E/21/325"
         }
     ],
     "supervisors": [
         {
-            "name": "Dr. Supervisor 1",
-            "email": "email@eng.pdn.ac.lk"
+            "name": "Dr. U. Jayasinghe",
+            "email": "upuljm@eng.pdn.ac.lk"
         },
         {
-            "name": "Dr. Supervisor 2",
-            "email": "email@eng.pdn.ac.lk"
+            "name": "Dr. M.M.G.T. De Silva",
+            "email": "ouri@eng.pdn.ac.lk"
         }
     ],
     "media": [
@@ -33,5 +33,6 @@
             "url": "#"
         }
     ],
-    "tags": ["Final Year Projects"]
+    "tags": ["Final Year Projects", "Explainable AI", "Machine Learning", "Hydrology"]
+    
 }
