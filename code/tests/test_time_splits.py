@@ -29,6 +29,20 @@ def test_rolling_folds_are_built(df):
         assert df.loc[f.train, "date"].max() < df.loc[f.test, "date"].min()
 
 
+def test_rolling_folds_leave_embargo_between_all_blocks(df):
+    folds = list(make_folds(df, {"n_folds": 3, "test_months": 72,
+                                 "val_months": 48, "embargo_months": 12}))
+    assert len(folds) == 3
+    for f in folds:
+        train, val, test = (df.loc[i, "date"].dt.to_period("M")
+                            for i in (f.train, f.val, f.test))
+        assert (val.min() - train.max()).n - 1 == 12
+        assert (test.min() - val.max()).n - 1 == 12
+    assert folds[-1].bounds == {"train": ("1985-10", "2012-12"),
+                                "val": ("2014-01", "2017-12"),
+                                "test": ("2019-01", "2024-12")}
+
+
 def test_all_stations_share_boundaries(df):
     """R3: each block must contain the same date set for every station."""
     fold = next(make_folds(df, {"n_folds": 1, "test_months": 72,
@@ -48,13 +62,30 @@ def test_overlapping_blocks_are_rejected(df):
         list(make_folds(df, bad))
 
 
-def test_short_embargo_is_rejected(df):
+def test_short_train_val_embargo_is_rejected(df):
     bad = {"embargo_months": 12, "folds": [
         {"train": ["1990-01", "2010-12"],
-         "val":   ["2011-01", "2011-06"],
-         "test":  ["2011-07", "2016-12"]}]}    # only ~6 months after train
-    with pytest.raises(AssertionError, match="embargo"):
+         "val":   ["2011-12", "2014-12"],      # 11 unused months: one short
+         "test":  ["2016-01", "2020-12"]}]}
+    with pytest.raises(AssertionError, match="end of train and start of val"):
         list(make_folds(df, bad))
+
+
+def test_short_val_test_embargo_is_rejected(df):
+    bad = {"embargo_months": 12, "folds": [
+        {"train": ["1990-01", "2010-12"],
+         "val":   ["2012-01", "2014-12"],
+         "test":  ["2015-12", "2020-12"]}]}    # 11 unused months: one short
+    with pytest.raises(AssertionError, match="end of val and start of test"):
+        list(make_folds(df, bad))
+
+
+def test_exact_embargo_is_accepted(df):
+    ok = {"embargo_months": 12, "folds": [
+        {"train": ["1990-01", "2010-12"],
+         "val":   ["2012-01", "2014-12"],
+         "test":  ["2016-01", "2020-12"]}]}
+    assert len(list(make_folds(df, ok))) == 1
 
 
 def test_test_before_train_is_rejected(df):

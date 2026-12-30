@@ -1,6 +1,6 @@
 # Validation Design
 
-Phase 0 protocol section. Owner: Member 2. Status: draft for supervisor review.
+Phase 0 protocol section. 
 
 ## 1. Why not a random split
 
@@ -20,24 +20,26 @@ grows with each fold; the validation and test windows step forward.
 
 | Fold | Train | Validation | Test |
 |---|---|---|---|
-| 1 | 1985-10 – 2001-12 | 2002-01 – 2005-12 | 2007-01 – 2012-12 |
-| 2 | 1985-10 – 2007-12 | 2008-01 – 2011-12 | 2013-01 – 2018-12 |
-| 3 | 1985-10 – 2013-12 | 2014-01 – 2017-12 | 2019-01 – 2024-12 |
+| 1 | 1985-10 – 2000-12 | 2002-01 – 2005-12 | 2007-01 – 2012-12 |
+| 2 | 1985-10 – 2006-12 | 2008-01 – 2011-12 | 2013-01 – 2018-12 |
+| 3 | 1985-10 – 2012-12 | 2014-01 – 2017-12 | 2019-01 – 2024-12 |
 
 Validation blocks are used for hyper-parameter choice and decision-threshold
 tuning. Test blocks are read **once**, at the end, for the reported result.
 
-Fold 3 contains the 2016–17 dry-zone drought in its test window, which gives a
-known event the model is not trained on.
+Fold 2 contains the 2016–17 dry-zone drought in its test window, which gives a
+known event the model is not trained on. In fold 3 the same drought falls in the
+validation block, so it is not an unseen event for that fold.
 
 ## 3. The embargo
 
-A gap of **12 months** separates the end of each training block from the start
-of its test block.
+A gap of **12 unused months** separates each training block from its validation
+block, and each validation block from its test block.
 
-A feature such as SPI-12 at January 2011 is computed from the twelve preceding
-months. Without a gap, a test row would be partly constructed from training
-data. The embargo must be at least as long as the longest accumulation window
+A feature such as SPI-12 at January 2014 is computed from the twelve months
+ending in January 2014. Without a gap, early validation rows would be partly
+constructed from training data, and early test rows from validation data. Both
+would make scores look better than they should. The embargo must be at least as long as the longest accumulation window
 in the feature set; it is set to 12 because SPI-12 and SPEI-12 are included.
 
 If the feature set later drops to a maximum window of 6 months, the embargo may

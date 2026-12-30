@@ -20,10 +20,10 @@ instead of quietly producing a good-looking, meaningless number.
 THE EMBARGO
 -----------
 A feature such as SPI-12 at January 2011 is built from the preceding twelve
-months. If 2010 is in train and January 2011 is in test, the test row is partly
-made of training data. So a gap ("embargo") is dropped between the end of train
-and the start of test. It must be at least as long as the longest accumulation
-window in the feature set.
+months. If 2010 is in train and January 2011 is in validation, the validation
+row is partly made of training data. So a gap ("embargo") is dropped between
+train and validation, and again between validation and test. Each gap must be at
+least as long as the longest accumulation window in the feature set.
 
 USAGE
 -----
@@ -104,7 +104,7 @@ def _rolling_specs(dates: pd.Series, cfg: dict) -> list[dict]:
         test_start = test_end - (test_m - 1)
         val_end = test_start - embargo - 1
         val_start = val_end - (val_m - 1)
-        train_end = val_start - 1
+        train_end = val_start - embargo - 1
         if (train_end - first).n < 60:                  # need >= 5 yr of training
             break
         specs.append({
@@ -151,14 +151,15 @@ def _guard(name, dates, tr, va, te, embargo_months) -> None:
     if dates[tr].max() >= dates[te].min():
         raise AssertionError(f"{name}: train ends after test starts")
 
-    # the embargo itself
-    gap = (dates[te].min() - dates[tr].max()).days / 30.44
-    if gap < embargo_months:
-        raise AssertionError(
-            f"{name}: only {gap:.1f} months between end of train and start of test; "
-            f"embargo requires {embargo_months}. Features built from longer "
-            f"accumulation windows would overlap the test period."
-        )
+    # the embargo itself: whole unused months between neighbouring blocks
+    for a, b, before, after in ((tr, va, "train", "val"), (va, te, "val", "test")):
+        gap = (dates[b].min().to_period("M") - dates[a].max().to_period("M")).n - 1
+        if gap < embargo_months:
+            raise AssertionError(
+                f"{name}: {gap} unused months between end of {before} and start of "
+                f"{after}; embargo requires {embargo_months}. Features built from "
+                f"longer accumulation windows would overlap the {before} period."
+            )
 
 
 def assert_no_feature_leakage(features: pd.DataFrame, label_cols: Sequence[str] = ()) -> None:
