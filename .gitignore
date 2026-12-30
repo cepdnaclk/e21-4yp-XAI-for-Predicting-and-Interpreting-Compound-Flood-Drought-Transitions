@@ -1,5 +1,6 @@
 # Data and large outputs (folders kept via .gitkeep)
 code/data/raw/**
+!code/data/raw/**/
 code/data/interim/**
 code/data/processed/**
 code/data/events/**
