@@ -11,4 +11,11 @@
 | dashboard/ | prototype decision-support dashboard (RQ4) |
 | results/ | figures, tables, explanations (trained models not committed) |
 
-Setup: `pip install -r requirements.txt`
+Setup, from this folder:
+
+```
+pip install -r requirements.txt
+pip install -e .
+```
+
+Run the tests: `python -m pytest`

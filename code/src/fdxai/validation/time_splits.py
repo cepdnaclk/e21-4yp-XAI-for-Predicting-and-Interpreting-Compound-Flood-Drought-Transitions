@@ -36,6 +36,7 @@ USAGE
 """
 from __future__ import annotations
 
+import warnings
 from dataclasses import dataclass, field
 from typing import Iterator, Sequence
 
@@ -113,6 +114,10 @@ def _rolling_specs(dates: pd.Series, cfg: dict) -> list[dict]:
             "test":  [str(test_start), str(test_end)],
         })
         test_end = test_start - 1
+    if 0 < len(specs) < n:
+        warnings.warn(
+            f"asked for {n} folds but only {len(specs)} fit in {first}..{last}; "
+            f"each fold needs at least 5 years of training data", stacklevel=3)
     return list(reversed(specs))
 
 

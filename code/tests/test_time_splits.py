@@ -43,6 +43,14 @@ def test_rolling_folds_leave_embargo_between_all_blocks(df):
                                 "test": ("2019-01", "2024-12")}
 
 
+def test_warns_when_fewer_folds_fit_than_requested(df):
+    short = df[(df["date"] >= "1997-01-01") & (df["date"] <= "2022-06-30")]
+    with pytest.warns(UserWarning, match="asked for 3 folds but only 2 fit"):
+        folds = list(make_folds(short, {"n_folds": 3, "test_months": 72,
+                                        "val_months": 48, "embargo_months": 12}))
+    assert len(folds) == 2
+
+
 def test_all_stations_share_boundaries(df):
     """R3: each block must contain the same date set for every station."""
     fold = next(make_folds(df, {"n_folds": 1, "test_months": 72,

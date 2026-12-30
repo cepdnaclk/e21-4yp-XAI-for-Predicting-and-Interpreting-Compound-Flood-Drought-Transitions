@@ -8,5 +8,11 @@ shap
 matplotlib
 seaborn
 pyyaml
+xarray
+netcdf4
+rasterio
+requests
+earthengine-api
+cdsapi
 pytest
 streamlit
