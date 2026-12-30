@@ -1,0 +1,9 @@
+# Validation protocol - see docs/VALIDATION_DESIGN.md
+# Loaded as cfg["validation"] by fdxai.validation.time_splits.make_folds
+validation:
+  n_folds: 3
+  test_months: 72
+  val_months: 48
+  embargo_months: 12
+  primary_metric: f2_per_class
+  report_metrics: [f2_per_class, pr_auc_per_class, balanced_accuracy, macro_f1]
