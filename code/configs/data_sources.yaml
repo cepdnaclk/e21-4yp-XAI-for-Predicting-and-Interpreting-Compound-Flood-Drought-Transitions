@@ -29,7 +29,7 @@ sources:
     format: netcdf
     clip_to_study_area: true
   era5_land:
-    folder: data/raw/interim/era5_land/
+    folder: data/raw/interim/era5_land_gee/
     format: netcdf
     clip_to_study_area: true
   glofas:
